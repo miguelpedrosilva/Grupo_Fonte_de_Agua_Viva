@@ -1,1 +1,401 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3a75">
+<title>Grupo de Oração Fonte de Água Viva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<!-- ===== TOPO: nome, frase e igreja quase desaparecendo no céu azul ===== -->
+<header class="topo" id="topo">
+  <svg viewBox="0 0 600 220" fill="#fff" aria-hidden="true">
+    <rect x="270" y="10" width="6" height="30"/><rect x="261" y="20" width="24" height="6"/>
+    <polygon points="273,40 245,100 301,100"/>
+    <rect x="245" y="100" width="56" height="120"/>
+    <polygon points="120,120 90,160 150,160"/><rect x="95" y="160" width="50" height="60"/>
+    <polygon points="480,120 450,160 510,160"/><rect x="455" y="160" width="50" height="60"/>
+    <rect x="145" y="170" width="100" height="50"/><rect x="301" y="170" width="150" height="50"/>
+    <path class="az" d="M259 220v-40a14 14 0 0 1 28 0v40z"/>
+    <circle class="az" cx="273" cy="75" r="9"/>
+  </svg>
+  <p class="grupo" data-t="grupo">Grupo de Oração</p>
+  <h1 data-t="titulo">Fonte de Água Viva</h1>
+  <p class="frase" data-t="frase">Jamais Desistir Diante das Dificuldades</p>
+</header>
+
+<p id="avisoTeste" class="aviso-teste" hidden></p>
+
+<p id="carregando" class="carregando">Carregando…</p>
+
+<!-- ===== ENTRADA DA COORDENAÇÃO ===== -->
+<section id="login" class="tela" hidden>
+  <div class="card">
+    <h2>Entrar como <span data-rotulo-coord>Coordenadora(o)</span></h2>
+    <p class="suave">Escreva o seu nome completo e a sua chave.</p>
+    <form id="formLogin" autocomplete="on">
+      <label for="loginNome">Nome completo</label>
+      <input id="loginNome" required autocomplete="username" placeholder="Seu nome completo">
+      <label for="loginChave">Chave</label>
+      <input id="loginChave" type="password" required autocomplete="current-password" placeholder="Sua chave">
+      <p id="loginErro" class="erro" role="alert" hidden></p>
+      <div class="linha-botoes">
+        <button class="btn" type="submit" id="btnLogin">Entrar</button>
+        <button class="btn sec" type="button" data-acao="voltarLogin">Voltar</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== CADASTRO (aparece só no primeiro acesso) ===== -->
+<section id="cadastro" class="tela" hidden>
+  <div class="card">
+    <h2>Cadastro do participante</h2>
+    <p class="suave">Ao cadastrar, você já entra na roda do sorteio.</p>
+    <form id="formCad">
+      <label for="nome">Nome completo</label>
+      <input id="nome" required autocomplete="name" placeholder="Ex.: Maria da Silva Santos">
+
+      <fieldset>
+        <legend>Você é:</legend>
+        <div class="opcoes" id="opcoesPapel"></div>
+      </fieldset>
+
+      <div id="campoMusico" hidden>
+        <label for="instrumento">Qual é a sua área?</label>
+        <select id="instrumento"></select>
+      </div>
+
+      <div class="linha-botoes">
+        <button class="btn" type="submit" id="btnCadastrar">Cadastrar e entrar</button>
+        <button class="btn sec" type="button" id="btnVoltarCad" hidden>Voltar</button>
+      </div>
+    </form>
+    <p class="suave espaco-topo">É <span data-rotulo-coord>Coordenadora(o)</span>?
+      <button class="link" type="button" data-acao="entrarCoord">Entre aqui</button></p>
+  </div>
+</section>
+
+<!-- ===== SITE (aparece depois do cadastro) ===== -->
+<div id="app" hidden>
+  <nav id="abas" role="tablist" aria-label="Abas do site"></nav>
+
+  <main>
+    <!-- ===== ABA PRINCIPAL ===== -->
+    <section id="principal" class="aba ativa">
+      <div class="nome-aba"><h2 data-nome-aba="principal">Principal</h2><p>Pregador do dia, avisos e equipe</p></div>
+      <div id="destaque" class="card destaque"></div>
+      <div id="proximo" class="card"></div>
+      <div id="feedPub"></div>
+      <div class="duo">
+        <div class="card"><h3>Músicos</h3><ul id="listaBanda"></ul></div>
+        <div class="card"><h3>Servos</h3><ul id="listaServosHoje"></ul></div>
+      </div>
+      <div id="funcoesExtras"></div>
+      <div class="card" id="voce"></div>
+      <div class="card">
+        <h3>Todos os cadastrados <span id="contTodos" class="etiqueta"></span></h3>
+        <ul id="listaTodos"></ul>
+      </div>
+    </section>
+
+    <!-- ===== ABA AGENDA ===== -->
+    <section id="agenda" class="aba">
+      <div class="nome-aba"><h2 data-nome-aba="agenda">Agenda</h2><p>Dia, horário, pregador e quem dá a Palavra</p></div>
+      <div class="card" data-adm hidden>
+        <button class="btn" type="button" data-acao="irCoord" data-alvo="cardAgenda">+ Marcar um encontro</button>
+      </div>
+      <div id="listaAgenda"></div>
+      <details class="card" id="agendaPassadaBox" hidden>
+        <summary>Encontros anteriores</summary>
+        <div id="agendaPassada"></div>
+      </details>
+    </section>
+
+    <!-- ===== ABA SERVOS ===== -->
+    <section id="servos" class="aba">
+      <div class="nome-aba"><h2 data-nome-aba="servos">Servos</h2><p>Oração e tarefas do grupo</p></div>
+      <div class="card">
+        <h3>Roda de oração</h3>
+        <ul id="rodaOracao"></ul>
+        <button class="btn" id="passarOracao" type="button">Passar para o próximo ➜</button>
+      </div>
+      <div class="card">
+        <h3>Lista de tarefas</h3>
+        <form id="formTarefa">
+          <label for="tarefaTexto">Nova tarefa</label>
+          <input id="tarefaTexto" required placeholder="Ex.: Arrumar as cadeiras">
+          <label for="tarefaResp">Responsável</label>
+          <select id="tarefaResp"></select>
+          <button class="btn" type="submit">Adicionar tarefa</button>
+        </form>
+        <ul id="listaTarefas" class="espaco-topo"></ul>
+      </div>
+    </section>
+
+    <!-- ===== ABA MÚSICOS ===== -->
+    <section id="musicos" class="aba">
+      <div class="nome-aba"><h2 data-nome-aba="musicos">Músicos</h2><p>Louvor, músicas e cifras</p></div>
+      <div class="card">
+        <div class="opcoes" id="filtroMus"></div>
+        <ul id="listaMusicos" class="espaco-topo"></ul>
+      </div>
+      <div class="card">
+        <h3>Adicionar música com cifra</h3>
+        <form id="formCifra">
+          <label for="cTitulo">Música</label>
+          <input id="cTitulo" required placeholder="Nome da música">
+          <button class="btn sec" type="button" id="btnPesquisar">Pesquisar cifra na internet</button>
+          <label for="cTom">Tom</label>
+          <input id="cTom" placeholder="Ex.: G">
+          <label for="cTexto">Cifra e letra</label>
+          <textarea id="cTexto" class="cifra-campo" rows="8" placeholder="Cole aqui a cifra"></textarea>
+          <button class="btn" type="submit">Salvar no site</button>
+        </form>
+      </div>
+      <div class="card"><h3>Repertório</h3><div id="repertorio"></div></div>
+    </section>
+
+    <!-- ===== ABA PREGADORES ===== -->
+    <section id="pregadores" class="aba">
+      <div class="nome-aba"><h2 data-nome-aba="pregadores">Pregadores</h2><p>Quem leva a Palavra ao grupo</p></div>
+      <div class="card" data-adm hidden>
+        <button class="btn" type="button" data-acao="irCoord" data-alvo="cardPreg">+ Adicionar pregador</button>
+      </div>
+      <div id="listaPregadores"></div>
+    </section>
+
+    <!-- ===== ABA SORTEIO ===== -->
+    <section id="sorteio" class="aba">
+      <div class="nome-aba"><h2 data-nome-aba="sorteio">Sorteio</h2><p><span data-t="premio">Nossa Senhora das Graças</span> para levar para casa</p></div>
+      <div class="card centro">
+        <p class="suave" id="infoEncontro"></p>
+        <div class="roleta">
+          <div class="ponteiro" aria-hidden="true"></div>
+          <canvas id="roda" width="680" height="680" role="img" aria-label="Roda do sorteio"></canvas>
+          <button class="hub" id="btnSortear" type="button" data-adm hidden>Sortear</button>
+        </div>
+        <p class="suave" id="avisoSorteio" hidden>O sorteio é feito ao vivo pela <span data-rotulo-coord>Coordenadora(o)</span>.</p>
+        <div id="vencedor" class="vencedor" hidden aria-live="polite"></div>
+        <button class="btn sec" id="btnNovoEncontro" type="button" data-adm hidden>Começar novo encontro</button>
+      </div>
+      <div class="card" data-adm hidden>
+        <h3>Colocar um nome na roda</h3>
+        <form id="formRapido" class="linha-form">
+          <input id="nomeRapido" required placeholder="Nome completo" aria-label="Nome completo">
+          <button class="btn" type="submit">Colocar</button>
+        </form>
+      </div>
+      <div class="card"><h3>Na roda <span id="contRoda" class="etiqueta"></span></h3><ul id="listaNaRoda" class="chips"></ul></div>
+      <div class="card"><h3>Fora deste encontro</h3><p class="suave">Quem ganhou no encontro anterior volta no próximo.</p><ul id="listaForaEnc" class="chips"></ul></div>
+      <div class="card"><h3>Fora da roda</h3><ul id="listaForaRoda" class="chips"></ul></div>
+    </section>
+
+    <!-- ===== ABAS CRIADAS PELA COORDENAÇÃO ===== -->
+    <div id="abasExtras"></div>
+
+    <!-- ===== ABA COORDENAÇÃO (só aparece depois de entrar) ===== -->
+    <section id="coord" class="aba">
+      <div class="nome-aba"><h2>Coordenação</h2><p>A <span data-rotulo-coord>Coordenadora(o)</span> edita o site inteiro por aqui, sem mexer em código</p></div>
+
+      <details class="card painel" id="cardPub">
+        <summary>Publicações</summary>
+        <form id="formPub">
+          <input type="hidden" id="pubId">
+          <label for="pubTitulo">Título</label>
+          <input id="pubTitulo" required placeholder="Ex.: Retiro de fim de ano">
+          <label for="pubTexto">Texto</label>
+          <textarea id="pubTexto" rows="4" placeholder="Escreva o aviso ou a mensagem"></textarea>
+          <label for="pubImg">Imagem (opcional)</label>
+          <input type="file" id="pubImg" accept="image/*">
+          <label class="marcar" id="pubSemImgBox" hidden><input type="checkbox" id="pubSemImg"> Tirar a imagem desta publicação</label>
+          <div class="linha-botoes">
+            <button class="btn" type="submit" id="btnPubSalvar">Publicar</button>
+            <button class="btn sec" type="button" id="btnPubCancelar" hidden>Cancelar edição</button>
+          </div>
+        </form>
+        <ul id="listaPubAdm" class="espaco-topo"></ul>
+      </details>
+
+      <details class="card painel" id="cardAgenda">
+        <summary>Agenda</summary>
+        <form id="formAg">
+          <input type="hidden" id="agId">
+          <label for="agData">Dia</label>
+          <input type="date" id="agData" required>
+          <label for="agHora">Horário</label>
+          <input type="time" id="agHora">
+          <label for="agTitulo">Nome do encontro</label>
+          <input id="agTitulo" placeholder="Grupo de Oração">
+          <label for="agLocal">Local</label>
+          <input id="agLocal" placeholder="Ex.: Salão paroquial">
+          <label for="agPreg">Pregador</label>
+          <select id="agPreg"></select>
+          <div id="agPregOutroBox" hidden>
+            <label for="agPregOutro">Nome do pregador</label>
+            <input id="agPregOutro" placeholder="Nome de quem vai pregar">
+          </div>
+          <label for="agPalavra">Quem vai dar a Palavra</label>
+          <input id="agPalavra" placeholder="Nome">
+          <label for="agObs">Observação (opcional)</label>
+          <input id="agObs" placeholder="Ex.: Trazer um alimento">
+          <div class="linha-botoes">
+            <button class="btn" type="submit" id="btnAgSalvar">Salvar na agenda</button>
+            <button class="btn sec" type="button" id="btnAgCancelar" hidden>Cancelar edição</button>
+          </div>
+        </form>
+        <ul id="listaAgAdm" class="espaco-topo"></ul>
+      </details>
+
+      <details class="card painel" id="cardPreg">
+        <summary>Pregadores</summary>
+        <form id="formPreg">
+          <input type="hidden" id="pregId">
+          <label for="pregNome">Nome completo</label>
+          <input id="pregNome" required placeholder="Nome do pregador">
+          <label for="pregFrase">Frase para o público</label>
+          <textarea id="pregFrase" rows="3" placeholder="A frase que aparece na aba Principal"></textarea>
+          <label class="marcar"><input type="checkbox" id="pregAutoriza"> O pregador autoriza mostrar a foto no site</label>
+          <div id="pregFotoBox" hidden>
+            <label for="pregFoto">Foto (nítida, de rosto)</label>
+            <input type="file" id="pregFoto" accept="image/*">
+          </div>
+          <div class="linha-botoes">
+            <button class="btn" type="submit" id="btnPregSalvar">Salvar pregador</button>
+            <button class="btn sec" type="button" id="btnPregCancelar" hidden>Cancelar edição</button>
+          </div>
+        </form>
+        <ul id="listaPregAdm" class="espaco-topo"></ul>
+      </details>
+
+      <details class="card painel" id="cardTextos">
+        <summary>Textos do site</summary>
+        <form id="formTextos">
+          <label for="tGrupo">Em cima do nome</label>
+          <input id="tGrupo">
+          <label for="tTitulo">Nome do grupo</label>
+          <input id="tTitulo">
+          <label for="tFrase">Frase embaixo do nome</label>
+          <input id="tFrase">
+          <label for="tRodape">Rodapé</label>
+          <input id="tRodape">
+          <label for="tPremio">Prêmio do sorteio</label>
+          <input id="tPremio">
+          <label for="tCoord">Como aparece a coordenação</label>
+          <input id="tCoord">
+          <div class="linha-botoes">
+            <button class="btn" type="submit">Salvar textos</button>
+            <button class="btn sec" type="button" data-acao="textosPadrao">Voltar ao original</button>
+          </div>
+        </form>
+      </details>
+
+      <details class="card painel" id="cardCores">
+        <summary>Cores e imagem do topo</summary>
+        <form id="formCores">
+          <div class="cores">
+            <label>Cor principal <input type="color" id="cAzul"></label>
+            <label>Cor escura (topo, abas, rodapé) <input type="color" id="cEscuro"></label>
+            <label>Cor clara (detalhes) <input type="color" id="cClaro"></label>
+            <label>Fundo da página <input type="color" id="cFundo"></label>
+          </div>
+          <p class="suave">Use uma cor clara no fundo para as letras continuarem fáceis de ler.</p>
+          <div class="linha-botoes">
+            <button class="btn" type="submit">Salvar cores</button>
+            <button class="btn sec" type="button" data-acao="coresPadrao">Voltar ao azul e branco</button>
+          </div>
+        </form>
+        <hr>
+        <label for="imgTopo">Imagem no topo do site (no lugar da igreja)</label>
+        <input type="file" id="imgTopo" accept="image/*">
+        <div class="linha-botoes">
+          <button class="btn" type="button" data-acao="usarImgTopo">Usar esta imagem</button>
+          <button class="btn sec" type="button" data-acao="tirarImgTopo">Voltar para a igreja</button>
+        </div>
+      </details>
+
+      <details class="card painel" id="cardAbas">
+        <summary>Abas</summary>
+        <p class="suave">Mude o nome ou esconda as abas que já existem.</p>
+        <div id="listaAbasBase"></div>
+        <hr>
+        <h3>Criar uma aba nova</h3>
+        <form id="formNovaAba" class="linha-form">
+          <input id="novaAbaNome" required placeholder="Nome da aba" aria-label="Nome da aba nova">
+          <button class="btn" type="submit">Criar aba</button>
+        </form>
+        <div id="listaAbasExtra" class="espaco-topo"></div>
+      </details>
+
+      <details class="card painel" id="cardFuncoes">
+        <summary>Funções e instrumentos</summary>
+        <h3>Funções do cadastro</h3>
+        <p class="suave">Além de Participante, Servo e Músico, quem se cadastra pode escolher estas.</p>
+        <ul id="listaFuncoes"></ul>
+        <form id="formFuncao" class="linha-form espaco-topo">
+          <input id="funcaoNome" required placeholder="Ex.: Acolhida" aria-label="Nome da função">
+          <button class="btn" type="submit">Adicionar</button>
+        </form>
+        <hr>
+        <h3>Instrumentos dos músicos</h3>
+        <ul id="listaInstr"></ul>
+        <form id="formInstr" class="linha-form espaco-topo">
+          <input id="instrNome" required placeholder="Ex.: Violino" aria-label="Nome do instrumento">
+          <button class="btn" type="submit">Adicionar</button>
+        </form>
+      </details>
+
+      <details class="card painel" id="cardMusicas">
+        <summary>Músicas do site</summary>
+        <p class="suave">Coloque o arquivo .mp3 na pasta “musicas” do site e escreva aqui o nome dele, ou use um endereço https.</p>
+        <form id="formMus">
+          <label for="musTitulo">Nome da música</label>
+          <input id="musTitulo" required>
+          <label for="musArquivo">Arquivo ou endereço</label>
+          <input id="musArquivo" required placeholder="musicas/minha-musica.mp3">
+          <button class="btn" type="submit">Adicionar música</button>
+        </form>
+        <ul id="listaMusAdm" class="espaco-topo"></ul>
+      </details>
+
+      <div class="card">
+        <button class="btn sec" type="button" data-acao="sair">Sair da Coordenação</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <span data-t="rodape">@grupodeoracao</span>
+  <button class="link claro" type="button" id="linkCoord" data-acao="entrarCoord">Coordenação</button>
+</footer>
+
+<!-- ===== PLAYER DE MÚSICA ===== -->
+<div id="player">
+  <button id="capa" class="capa" type="button" aria-label="Abrir playlist">AV</button>
+  <button id="tituloFaixa" class="titulo-faixa" type="button">Nenhuma música ainda</button>
+  <button id="btnPlay" class="pbtn" type="button">Tocar</button>
+  <button id="btnMute" class="pbtn" type="button">Silenciar</button>
+</div>
+
+<div id="playlist" class="folha" hidden>
+  <div class="folha-caixa" role="dialog" aria-label="Playlist">
+    <div class="folha-topo"><h3>Playlist</h3><button id="fechaPlaylist" class="btn sec" type="button">Fechar</button></div>
+    <div class="opcoes" id="filtroPl">
+      <label><input type="radio" name="fp" value="todas" checked> Todas</label>
+      <label><input type="radio" name="fp" value="fav"> Favoritas</label>
+    </div>
+    <ul id="listaFaixas"></ul>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="audio" preload="none"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
