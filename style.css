@@ -1,1 +1,188 @@
+/* ===== Cores: azul e branco (a Coordenação pode trocar pelo site) ===== */
+:root{
+  --azul:#1e5fb4; --azul-escuro:#0f3a75; --azul-claro:#dcebfb; --ceu:#8fc1f2;
+  --fundo:#f3f8ff; --texto:#16304f; --suave:#4a6a90; --ouro:#f2b632; --borda:#b6d0ee;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--texto); background:var(--fundo); line-height:1.4;
+  font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+h2,h3{font-family:"EB Garamond",Georgia,serif;margin:0 0 8px;color:var(--azul-escuro)}
+h2{font-size:1.9rem} h3{font-size:1.35rem}
+ul{list-style:none;margin:0;padding:0}
+button{font:inherit}
+hr{border:0;border-top:1px solid var(--azul-claro);margin:18px 0}
+.erro{color:#a4262c;background:#fdeaea;border-radius:8px;padding:8px 12px;margin:12px 0 0}
 
+/* ===== Topo ===== */
+.topo{position:relative;overflow:hidden;text-align:center;color:#fff;padding:36px 16px 26px;
+  background:linear-gradient(180deg,var(--azul-escuro) 0%,var(--azul) 60%,var(--ceu) 100%)}
+.topo svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(900px,130%);opacity:.2;pointer-events:none}
+.topo svg .az{fill:var(--azul)}
+.topo.com-imagem svg{display:none}
+.topo.com-imagem{background-size:cover;background-position:center}
+.topo>*:not(svg){position:relative;margin:0}
+.grupo{letter-spacing:3px;text-transform:uppercase;font-size:.95rem;color:var(--azul-claro)}
+.topo h1{font:600 clamp(2.1rem,8vw,3.2rem)/1.1 "EB Garamond",Georgia,serif;margin-top:2px}
+.frase{margin-top:8px;font-style:italic}
+.aviso-teste{margin:0;padding:8px 14px;background:#fff6dc;color:#6b4b00;font-size:.9rem;text-align:center}
+.carregando{text-align:center;color:var(--suave);padding:40px}
+
+/* ===== Abas ===== */
+nav{position:sticky;top:0;z-index:10;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;background:var(--azul-escuro);padding:8px}
+nav button{border:0;background:transparent;color:#fff;padding:10px 14px;border-radius:20px;cursor:pointer;white-space:nowrap}
+nav button.ativa{background:#fff;color:var(--azul-escuro);font-weight:700}
+nav button.escondida{opacity:.65;font-style:italic}
+main,.tela{max-width:760px;margin:0 auto;padding:16px}
+.aba{display:none}.aba.ativa{display:block}
+.nome-aba{margin:4px 0 16px;padding-bottom:10px;border-bottom:3px solid var(--azul)}
+.nome-aba p{margin:2px 0 0;color:var(--suave);font-style:italic}
+
+/* ===== Cartões e formulários ===== */
+.card{background:#fff;border:1px solid var(--azul-claro);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(30,95,180,.08)}
+.centro{text-align:center}
+.suave{color:var(--suave);margin:0 0 8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo .card{margin-bottom:16px}
+.espaco-topo{margin-top:12px}
+label{display:block;margin:12px 0 4px;font-weight:700;font-size:.95rem}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--borda);border-radius:8px;font:inherit;font-size:16px;color:var(--texto);background:#fff}
+textarea{resize:vertical}
+.cifra-campo{font-family:Consolas,"Courier New",monospace}
+fieldset{border:0;padding:0;margin:12px 0 0}
+legend{font-weight:700;font-size:.95rem;padding:0;margin-bottom:6px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label,.marcar{display:flex;align-items:center;gap:6px;margin:0;background:var(--azul-claro);padding:10px 14px;border-radius:20px;font-weight:400}
+.marcar{border-radius:10px;margin-top:12px}
+.opcoes input,.marcar input{width:auto}
+.btn{background:var(--azul);color:#fff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;margin-top:12px;font-weight:700}
+.btn.sec{background:var(--azul-claro);color:var(--azul-escuro)}
+.btn.perigo{background:#fdeaea;color:#a4262c}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.mini{padding:6px 12px;margin:0;font-size:.85rem}
+.linha-botoes{display:flex;gap:8px;flex-wrap:wrap}
+.linha-form{display:flex;gap:8px}.linha-form input{flex:1}.linha-form .btn{margin:0}
+.link{background:none;border:0;padding:0;color:var(--azul);text-decoration:underline;cursor:pointer;font-weight:700}
+.link.claro{color:var(--azul-claro);font-weight:400;margin-left:10px;font-size:.85rem}
+.etiqueta{display:inline-block;background:var(--azul-claro);color:var(--azul-escuro);border-radius:12px;padding:1px 10px;font:700 .8rem "Nunito Sans",sans-serif;vertical-align:middle;margin-left:4px}
+li.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--azul-claro)}
+li.item:last-child{border:0}
+li.item .acoes{display:flex;gap:6px;flex:none}
+.vazio{color:var(--suave);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:flex;align-items:center;gap:6px;background:var(--azul-claro);border-radius:18px;padding:6px 8px 6px 12px}
+.chips button{border:0;background:#fff;color:var(--azul-escuro);border-radius:12px;padding:2px 8px;cursor:pointer;font-size:.8rem}
+
+/* ===== Pregador em destaque ===== */
+.destaque{text-align:center;background:linear-gradient(180deg,#fff,var(--azul-claro))}
+.destaque .foto,.pregador-linha .foto{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--azul);display:block;margin:0 auto 8px;background:var(--azul-claro)}
+.rotulo{margin:0;color:var(--azul);font-weight:700;font-size:.95rem}
+.nomeP{font-size:2rem;margin:2px 0}
+.fraseP{font-size:1.15rem;font-style:italic;margin:6px 0 0}
+.pregador-linha{display:flex;gap:14px;align-items:center}
+.pregador-linha .foto{width:72px;height:72px;margin:0;border-width:3px;flex:none}
+.pregador-linha .txt{flex:1;min-width:0}
+.pregador-linha .acoes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+pre.cifra{white-space:pre-wrap;background:var(--fundo);border-radius:8px;padding:10px;font-family:Consolas,"Courier New",monospace;font-size:.9rem;margin:8px 0 0;overflow-x:auto}
+details{border-bottom:1px solid var(--azul-claro);padding:8px 0}
+summary{cursor:pointer;font-weight:700}
+.tarefa-feita{text-decoration:line-through;color:var(--suave)}
+
+/* ===== Agenda e publicações ===== */
+.evento{display:flex;gap:14px;background:#fff;border:1px solid var(--azul-claro);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(30,95,180,.08)}
+.evento.hoje{border:2px solid var(--azul)}
+.data-bloco{flex:none;width:62px;text-align:center;background:var(--azul);color:#fff;border-radius:10px;padding:8px 4px;align-self:flex-start}
+.data-bloco b{display:block;font:600 1.8rem/1 "EB Garamond",Georgia,serif}
+.data-bloco span{font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+.ev-corpo{flex:1;min-width:0}
+.ev-corpo h3{margin:0 0 2px}
+.ev-corpo p{margin:2px 0}
+.ev-corpo .acoes{display:flex;gap:6px;margin-top:8px}
+.proximo-topo{display:flex;gap:14px}
+.pub{border-bottom:1px solid var(--azul-claro);padding:12px 0}
+.pub:last-child{border:0}
+.pub h3{margin:0}
+.pub .data{color:var(--suave);font-size:.85rem;margin:0 0 6px}
+.pub .texto,.bloco-texto{white-space:pre-wrap;margin:6px 0}
+.pub img,.bloco-img{display:block;max-width:100%;height:auto;border-radius:10px;margin:8px 0}
+
+/* ===== Coordenação ===== */
+.painel{padding:0}
+.painel>summary{padding:16px;font:600 1.35rem "EB Garamond",Georgia,serif;color:var(--azul-escuro)}
+.painel[open]>summary{border-bottom:1px solid var(--azul-claro)}
+.painel>:not(summary){margin-left:16px;margin-right:16px}
+.painel>:last-child{margin-bottom:16px}
+.painel>summary+*{margin-top:14px}
+.painel>input,.painel>select,.painel>textarea{width:calc(100% - 32px)}
+.cores label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cores input[type=color]{width:56px;height:40px;padding:2px;flex:none}
+.linha-aba{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--azul-claro)}
+.linha-aba input[type=text],.linha-aba .nome-in{flex:1;min-width:140px}
+.linha-aba .marcar{margin:0;padding:8px 12px}
+.aba-extra{border:1px solid var(--azul-claro);border-radius:10px;padding:0 12px;margin-bottom:10px}
+.bloco-adm{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--fundo);border-radius:8px;padding:8px;margin:6px 0}
+.bloco-adm .previa{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bloco-adm img{height:44px;border-radius:6px;vertical-align:middle}
+.bloco-adm .acoes{display:flex;gap:4px;flex:none}
+
+/* ===== Roda do sorteio ===== */
+.roleta{position:relative;width:min(86vw,340px);margin:22px auto 10px}
+#roda{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 4px 14px rgba(15,58,117,.3)}
+.ponteiro{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid var(--azul-escuro);z-index:2}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:4px solid var(--azul-escuro);background:#fff;color:var(--azul-escuro);font-weight:700;cursor:pointer;z-index:2}
+.hub:disabled{opacity:.6;cursor:default}
+.vencedor{margin:14px 0 4px;background:var(--azul);color:#fff;border-radius:14px;padding:14px;border:2px solid var(--azul-escuro)}
+.vencedor p{margin:0}
+.vencedor .nomeV{font:600 2rem/1.15 "EB Garamond",Georgia,serif;margin:2px 0}
+
+/* ===== Player ===== */
+#player{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;background:var(--azul-escuro);color:#fff;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:4px solid var(--ceu)}
+.capa{flex:none;width:52px;height:52px;border-radius:12px;border:2px solid #fff;color:#fff;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--ceu),var(--azul))}
+.titulo-faixa{flex:1;min-width:0;background:none;border:0;color:#fff;text-align:left;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 0}
+.pbtn{flex:none;border:0;border-radius:18px;background:var(--azul);color:#fff;font-weight:700;padding:9px 14px;cursor:pointer}
+.pbtn:disabled{opacity:.5;cursor:default}
+.folha{position:fixed;inset:0;z-index:30;background:rgba(10,30,60,.55);display:flex;align-items:flex-end;justify-content:center}
+.folha-caixa{width:100%;max-width:620px;max-height:78vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.folha-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.folha-topo h3{margin:0}.folha-topo .btn{margin:0}
+#listaFaixas{margin-top:10px}
+#listaFaixas li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--azul-claro)}
+#listaFaixas .faixa{flex:1;text-align:left;background:none;border:0;padding:12px 4px;cursor:pointer;color:var(--texto)}
+#listaFaixas li.tocando{background:var(--azul-claro);border-radius:10px}
+#listaFaixas li.tocando .faixa{font-weight:700}
+#listaFaixas .estrela{border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--borda);padding:6px 10px}
+#listaFaixas .estrela.on{color:#d98e04}
+
+footer{text-align:center;background:var(--azul-escuro);color:#fff;padding:14px;margin-top:24px}
+#toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--azul-escuro);color:#fff;padding:10px 16px;border-radius:20px;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.mostra{opacity:1}
+
+/* ===== Celular ===== */
+@media(max-width:520px){
+  .topo{padding:28px 12px 22px}
+  nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:2px;padding:6px;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:1 0 auto;padding:10px 12px;font-size:.82rem;border-radius:16px}
+  main,.tela{padding:12px}
+  .card{padding:14px}
+  .painel{padding:0}
+  .painel>summary{padding:14px}
+  .painel>:not(summary){margin-left:14px;margin-right:14px}
+  .painel>input,.painel>select,.painel>textarea{width:calc(100% - 28px)}
+  h2{font-size:1.6rem}
+  .duo{gap:12px}
+  .btn{width:100%}
+  .btn.mini,.folha-topo .btn{width:auto}
+  .linha-form{flex-direction:column}
+  .linha-form .btn{margin-top:0}
+  .nomeP{font-size:1.7rem}
+  .pbtn{padding:9px 10px;font-size:.85rem}
+  .evento{gap:10px;padding:12px}
+  .data-bloco{width:54px}
+}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
